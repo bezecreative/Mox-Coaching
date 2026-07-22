@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MOX Header Lab — Opera Idaho</title>
+<link rel="icon" type="image/png" href="assets/Mox_M_Red.png">
+<style>
+/* ============================================================
+   MOX HEADER LAB — six divergent hero directions
+   One idea per header. Nothing extra.
+   ============================================================ */
+@font-face { font-family:'Indivisible'; src:url('fonts/Indivisible-Regular.woff2') format('woff2'); font-weight:400; font-display:swap; }
+@font-face { font-family:'Indivisible'; src:url('fonts/Indivisible-Bold.woff2') format('woff2'); font-weight:700; font-display:swap; }
+@font-face { font-family:'Gyst'; src:url('fonts/Gyst.otf') format('opentype'); font-weight:400; font-display:swap; }
+@font-face { font-family:'Gyst'; src:url('fonts/Gyst-Italic.ttf') format('truetype'); font-weight:400; font-style:italic; font-display:swap; }
+@font-face { font-family:'Gyst'; src:url('fonts/Gyst-Light.ttf') format('truetype'); font-weight:300; font-display:swap; }
+@font-face { font-family:'Gyst'; src:url('fonts/Gyst-LightItalic.ttf') format('truetype'); font-weight:300; font-style:italic; font-display:swap; }
+
+:root{
+  --charcoal:#121212; --ink:#0c0a09;
+  --oxide:#460400; --cinnamon:#901100; --vermillion:#b91800;
+  --terracotta:#d25128; --sienna:#f3763e;
+  --stone:#bfbfbf; --linen:#f0ede6;
+  --sans:'Indivisible', Arial, sans-serif;
+  --serif:'Gyst', Georgia, serif;
+  --mono:ui-monospace,'Cascadia Mono',Consolas,monospace;
+  --su:min(calc(100vw/1920), calc(100vh/1000));
+  --ease:cubic-bezier(.19,1,.22,1);
+}
+@media (max-width:767.98px){ :root{ --su:calc(100vw/430); } }
+
+*{margin:0;padding:0;box-sizing:border-box;}
+html{ scroll-snap-type:y proximity; }
+body{ font-family:var(--sans); background:var(--charcoal); }
+img{max-width:100%;display:block;}
+::selection{ background:var(--vermillion); color:var(--linen); }
+
+.lab-sec{
+  min-height:100vh; min-height:100svh;
+  scroll-snap-align:start;
+  position:relative; overflow:hidden;
+  display:flex; align-items:center; justify-content:center;
+}
+.tag{
+  position:absolute; left:calc(28*var(--su)); bottom:calc(24*var(--su));
+  font-family:var(--mono); font-size:calc(11*var(--su)); letter-spacing:.1em; text-transform:uppercase;
+  opacity:.55; z-index:5;
+}
+
+/* ---------- HUD ---------- */
+.hud{
+  position:fixed; top:0; left:0; right:0; z-index:100;
+  display:flex; justify-content:space-between; align-items:center;
+  padding:calc(16*var(--su)) calc(28*var(--su));
+  font-family:var(--mono); font-size:calc(11*var(--su)); letter-spacing:.12em; text-transform:uppercase;
+  mix-blend-mode:difference; color:#fff; pointer-events:none;
+}
+.picker{
+  position:fixed; right:calc(20*var(--su)); top:50%; transform:translateY(-50%); z-index:100;
+  display:flex; flex-direction:column; gap:calc(14*var(--su));
+  mix-blend-mode:difference;
+}
+.picker a{
+  font-family:var(--mono); font-size:calc(11*var(--su)); color:#fff; text-decoration:none;
+  opacity:.4; transition:opacity .3s; letter-spacing:.08em;
+  display:flex; align-items:center; gap:calc(8*var(--su));
+}
+.picker a::before{ content:''; width:calc(14*var(--su)); height:1px; background:#fff; transform:scaleX(.5); transform-origin:right; transition:transform .3s var(--ease); }
+.picker a.active{ opacity:1; }
+.picker a.active::before{ transform:scaleX(1.6); }
+@media (max-width:767.98px){ .picker{ display:none } }
+
+/* ============================================================
+   01 — THE OVERTURE · curtains part on a title card
+   ============================================================ */
+.overture{ background:var(--ink); color:var(--linen); text-align:center; }
+.overture .stage{ position:relative; z-index:2; padding:0 calc(40*var(--su)); }
+.overture .eyebrow{
+  font-family:var(--mono); font-size:calc(12*var(--su)); letter-spacing:.34em; text-transform:uppercase; opacity:.65;
+}
+.overture h1{
+  margin-top:calc(34*var(--su));
+  font-size:calc(118*var(--su)); font-weight:700; text-transform:uppercase; line-height:.96; letter-spacing:-.01em;
+}
+.overture .sub{
+  margin-top:calc(30*var(--su));
+  font-family:var(--serif); font-style:italic; font-weight:300;
+  font-size:calc(27*var(--su)); color:var(--stone);
+}
+.overture .spot{
+  position:absolute; inset:0; z-index:1; pointer-events:none;
+  background:radial-gradient(46% 60% at 50% 72%, rgba(185,24,0,.16) 0%, transparent 70%);
+}
+.curtain{ position:absolute; top:0; bottom:0; width:56%; z-index:3; pointer-events:none;
+  background:
+    repeating-linear-gradient(90deg, var(--oxide) 0 calc(52*var(--su)), #2c0300 calc(52*var(--su)) calc(104*var(--su))),
+    var(--oxide);
+  transition:transform 2.4s var(--ease);
+}
+.curtain.l{ left:0; transform-origin:left; box-shadow:inset calc(-30*var(--su)) 0 calc(60*var(--su)) rgba(0,0,0,.55); }
+.curtain.r{ right:0; transform-origin:right; box-shadow:inset calc(30*var(--su)) 0 calc(60*var(--su)) rgba(0,0,0,.55); }
+.overture.open .curtain.l{ transform:translateX(-104%); }
+.overture.open .curtain.r{ transform:translateX(104%); }
+
+/* ============================================================
+   02 — THE PLAYBILL · the proposal as an opera program
+   ============================================================ */
+.playbill{ background:var(--linen); color:var(--charcoal); text-align:center; }
+.playbill .page{ max-width:calc(660*var(--su)); width:100%; padding:0 calc(30*var(--su)); }
+.playbill .rule-thick{ border-top:calc(3*var(--su)) solid var(--charcoal); border-bottom:1px solid var(--charcoal); height:calc(7*var(--su)); }
+.playbill .rule-thin{ border-top:1px solid var(--charcoal); margin-top:calc(6*var(--su)); }
+.playbill .house{
+  margin-top:calc(26*var(--su));
+  font-size:calc(15*var(--su)); font-weight:700; letter-spacing:.4em; text-transform:uppercase;
+}
+.playbill .presents{
+  margin-top:calc(10*var(--su));
+  font-family:var(--serif); font-style:italic; font-weight:300; font-size:calc(16*var(--su)); opacity:.7;
+}
+.playbill h1{
+  margin:calc(34*var(--su)) 0 calc(10*var(--su));
+  font-family:var(--serif); font-weight:400; font-size:calc(96*var(--su)); line-height:1.02;
+}
+.playbill h1 em{ font-style:italic; font-weight:300; }
+.playbill .acts-label{
+  font-family:var(--serif); font-style:italic; font-size:calc(19*var(--su)); opacity:.75;
+}
+.playbill .acts{
+  margin:calc(40*var(--su)) auto 0; max-width:calc(480*var(--su)); text-align:left;
+  font-size:calc(14.5*var(--su)); letter-spacing:.14em; text-transform:uppercase;
+}
+.playbill .acts li{
+  list-style:none; display:flex; align-items:baseline; gap:calc(12*var(--su));
+  padding:calc(11*var(--su)) 0;
+}
+.playbill .acts li i{ flex:1; border-bottom:1px dotted rgba(18,18,18,.5); transform:translateY(calc(-4*var(--su))); }
+.playbill .acts li b{ font-weight:700; }
+.playbill .acts li span{ color:var(--cinnamon); }
+.playbill .colophon{
+  margin-top:calc(44*var(--su)); padding-top:calc(14*var(--su));
+  font-size:calc(11.5*var(--su)); letter-spacing:.3em; text-transform:uppercase; opacity:.6;
+}
+
+/* ============================================================
+   03 — THE STATEMENT · a five-word poster
+   ============================================================ */
+.statement{ background:var(--vermillion); color:var(--linen); align-items:stretch; }
+.statement .inner{
+  width:100%; display:flex; flex-direction:column; justify-content:space-between;
+  padding:calc(90*var(--su)) calc(48*var(--su)) calc(60*var(--su));
+}
+.statement h1{
+  font-size:calc(164*var(--su)); font-weight:700; text-transform:uppercase; line-height:.92; letter-spacing:-.015em;
+}
+.statement h1 .dim{ color:var(--oxide); }
+.statement .foot{
+  display:flex; justify-content:space-between; align-items:flex-end; gap:calc(24*var(--su));
+  font-family:var(--mono); font-size:calc(12*var(--su)); letter-spacing:.12em; text-transform:uppercase;
+}
+.statement .foot .serif{
+  font-family:var(--serif); font-style:italic; font-weight:300; text-transform:none; letter-spacing:0;
+  font-size:calc(24*var(--su));
+}
+@media (max-width:767.98px){ .statement .foot{ flex-direction:column; align-items:flex-start } }
+
+/* ============================================================
+   04 — THE LETTER · a personal note, set in Gyst
+   ============================================================ */
+.letter{ background:#e8e3d7; color:var(--charcoal); }
+.letter .sheet{ max-width:calc(720*var(--su)); width:100%; padding:0 calc(30*var(--su)); }
+.letter .date{
+  font-family:var(--mono); font-size:calc(11.5*var(--su)); letter-spacing:.14em; text-transform:uppercase; opacity:.55;
+}
+.letter p{
+  font-family:var(--serif); font-weight:300; font-size:calc(30*var(--su)); line-height:1.62;
+}
+.letter .salutation{ margin-top:calc(30*var(--su)); }
+.letter .body-copy{ margin-top:calc(24*var(--su)); }
+.letter .body-copy em{ font-style:italic; color:var(--cinnamon); }
+.letter .sign{ margin-top:calc(40*var(--su)); display:flex; align-items:center; gap:calc(18*var(--su)); }
+.letter .sign img{ height:calc(44*var(--su)); width:auto; }
+.letter .sign span{ font-family:var(--serif); font-style:italic; font-size:calc(20*var(--su)); opacity:.7; }
+
+/* ============================================================
+   05 — THE SCORE · staff lines, six measures
+   ============================================================ */
+.score{ background:var(--ink); color:var(--linen); align-items:stretch; }
+.score .field{ position:relative; width:100%; display:flex; align-items:center; }
+.staff{
+  position:absolute; left:0; right:0; top:50%; transform:translateY(-50%);
+  height:calc(240*var(--su)); pointer-events:none;
+}
+.staff i{ position:absolute; left:0; right:0; height:1px; background:rgba(240,237,230,.22); }
+.staff i:nth-child(1){top:0} .staff i:nth-child(2){top:25%} .staff i:nth-child(3){top:50%} .staff i:nth-child(4){top:75%} .staff i:nth-child(5){top:100%}
+.measures{
+  position:absolute; left:0; right:0; top:50%; transform:translateY(-50%); height:calc(240*var(--su));
+  display:flex; pointer-events:none;
+}
+.measures b{
+  flex:1; border-right:1px solid rgba(240,237,230,.22); position:relative; font-weight:400;
+}
+.measures b::after{
+  content:attr(data-m); position:absolute; bottom:calc(-30*var(--su)); right:calc(8*var(--su));
+  font-family:var(--mono); font-size:calc(10.5*var(--su)); letter-spacing:.12em; opacity:.5;
+}
+.measures b:first-child{ border-left:1px solid rgba(240,237,230,.22); }
+.score .note{
+  position:absolute; width:calc(13*var(--su)); height:calc(10*var(--su)); border-radius:50%;
+  background:var(--vermillion); transform:rotate(-18deg);
+}
+.score .titleblock{
+  position:relative; z-index:2; width:100%; text-align:center;
+  background:var(--ink); padding:calc(30*var(--su)) 0;
+}
+.score h1{
+  font-size:calc(104*var(--su)); font-weight:700; text-transform:uppercase; line-height:.95; letter-spacing:-.01em;
+}
+.score .sub{
+  margin-top:calc(18*var(--su));
+  font-family:var(--serif); font-style:italic; font-weight:300; font-size:calc(24*var(--su)); color:var(--stone);
+}
+.score .sub b{ color:var(--sienna); font-weight:400; }
+
+/* ============================================================
+   06 — THE SPOTLIGHT · the cursor is the light
+   ============================================================ */
+.spotlight{ background:#0a0908; color:var(--linen); cursor:none; }
+.spotlight .wrap{ position:relative; text-align:center; padding:0 calc(40*var(--su)); width:100%; }
+.spotlight h1{
+  font-size:calc(96*var(--su)); font-weight:700; text-transform:uppercase; line-height:1.02; letter-spacing:-.01em;
+  color:rgba(240,237,230,.07);
+}
+/* dim text + lit twin stacked in the same box so glyphs align 1:1 */
+.spotlight .reveal{ position:relative; }
+.spotlight .lit{
+  position:absolute; inset:0; pointer-events:none;
+  -webkit-mask-image:radial-gradient(circle calc(300*var(--su)) at var(--sx,-999px) var(--sy,-999px), #000 0%, #000 30%, transparent 80%);
+          mask-image:radial-gradient(circle calc(300*var(--su)) at var(--sx,-999px) var(--sy,-999px), #000 0%, #000 30%, transparent 80%);
+}
+.spotlight .lit h1{ color:var(--linen); }
+/* ambient halo — the light itself is the cursor */
+.spotlight .glow{
+  position:absolute; left:0; top:0; z-index:1; pointer-events:none;
+  width:calc(680*var(--su)); aspect-ratio:1; border-radius:50%;
+  background:radial-gradient(circle, rgba(240,237,230,.12) 0%, rgba(240,237,230,.04) 40%, transparent 70%);
+  transform:translate(-50%,-50%); opacity:0; transition:opacity .6s;
+}
+.spotlight .always{
+  margin-top:calc(40*var(--su)); position:relative; z-index:2;
+  font-family:var(--serif); font-style:italic; font-weight:300; font-size:calc(28*var(--su)); color:var(--sienna);
+}
+.spotlight .hint{
+  margin-top:calc(18*var(--su));
+  font-family:var(--mono); font-size:calc(11*var(--su)); letter-spacing:.2em; text-transform:uppercase; opacity:.4;
+}
+@media (hover:none){ .spotlight{ cursor:auto } }
+
+@media (prefers-reduced-motion:reduce){
+  *{ transition:none !important; animation:none !important; }
+  .overture .curtain{ display:none; }
+  .spotlight .lit{ clip-path:none; }
+  .spotlight h1{ color:var(--linen); }
+}
+</style>
+</head>
+<body>
+
+<div class="hud">
+  <span>MOX — Header Lab</span>
+  <span>Opera Idaho · 6 Directions</span>
+</div>
+<nav class="picker" id="picker">
+  <a href="#h1">01</a><a href="#h2">02</a><a href="#h3">03</a>
+  <a href="#h4">04</a><a href="#h5">05</a><a href="#h6">06</a>
+</nav>
+
+<!-- 01 · THE OVERTURE -->
+<section class="lab-sec overture" id="h1">
+  <div class="spot"></div>
+  <div class="stage">
+    <div class="eyebrow">Mox Collective presents</div>
+    <h1>Step Into<br>Your Next Season</h1>
+    <div class="sub">a six-month partnership with Opera Idaho</div>
+  </div>
+  <div class="curtain l"></div>
+  <div class="curtain r"></div>
+  <span class="tag">01 / The Overture — dark, theatrical, curtains part once</span>
+</section>
+
+<!-- 02 · THE PLAYBILL -->
+<section class="lab-sec playbill" id="h2">
+  <div class="page">
+    <div class="rule-thick"></div>
+    <div class="house">Opera Idaho</div>
+    <div class="presents">in partnership with Mox Collective</div>
+    <h1>Your Next<br><em>Season</em></h1>
+    <div class="acts-label">a marketing proposal in three acts</div>
+    <ul class="acts">
+      <li><b>Act I</b><i></i><span>Audit &amp; Align</span></li>
+      <li><b>Act II</b><i></i><span>Execute &amp; Engineer</span></li>
+      <li><b>Act III</b><i></i><span>Review &amp; Release</span></li>
+    </ul>
+    <div class="colophon">Boise, Idaho · MMXXVI</div>
+    <div class="rule-thin"></div>
+  </div>
+  <span class="tag">02 / The Playbill — light, print, the proposal as a program</span>
+</section>
+
+<!-- 03 · THE STATEMENT -->
+<section class="lab-sec statement" id="h3">
+  <div class="inner">
+    <h1>We Don’t<br>Do<br><span class="dim">Retainers.</span></h1>
+    <div class="foot">
+      <span class="serif">Seasons. Like your art.</span>
+      <span>Opera Idaho × Mox — a 6-month proposal</span>
+    </div>
+  </div>
+  <span class="tag">03 / The Statement — vermillion poster, five words, done</span>
+</section>
+
+<!-- 04 · THE LETTER -->
+<section class="lab-sec letter" id="h4">
+  <div class="sheet">
+    <div class="date">Boise, Idaho — July 2026</div>
+    <p class="salutation">Dear Opera Idaho,</p>
+    <p class="body-copy">Most agencies will sell you a retainer and call it a relationship. We’d rather build you a <em>season</em> — six months, real targets, and a marketing machine your own team can run long after we take our bow.</p>
+    <div class="sign">
+      <img src="assets/Mox_M_Red.png" alt="Mox">
+      <span>— the collective</span>
+    </div>
+  </div>
+  <span class="tag">04 / The Letter — personal, serif, human-first</span>
+</section>
+
+<!-- 05 · THE SCORE -->
+<section class="lab-sec score" id="h5">
+  <div class="field">
+    <div class="staff"><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="measures">
+      <b data-m="M·01"></b><b data-m="M·02"></b><b data-m="M·03"></b>
+      <b data-m="M·04"></b><b data-m="M·05"></b><b data-m="M·06"></b>
+    </div>
+    <span class="note" style="left:8.5%; top:calc(50% - 90*var(--su))"></span>
+    <span class="note" style="left:41%; top:calc(50% - 30*var(--su))"></span>
+    <span class="note" style="left:91%; top:calc(50% - 120*var(--su))"></span>
+    <div class="titleblock">
+      <h1>A Season, Scored</h1>
+      <div class="sub">six months · three movements · one <b>crescendo</b></div>
+    </div>
+  </div>
+  <span class="tag">05 / The Score — staff lines as grid, months as measures</span>
+</section>
+
+<!-- 06 · THE SPOTLIGHT -->
+<section class="lab-sec spotlight" id="h6">
+  <div class="wrap">
+    <div class="reveal">
+      <h1>Some agencies<br>keep you in the dark.</h1>
+      <div class="lit" aria-hidden="true">
+        <h1>Some agencies<br>keep you in the dark.</h1>
+      </div>
+    </div>
+    <div class="always">We hand you the lights.</div>
+    <div class="hint">Move the light — Opera Idaho × Mox</div>
+  </div>
+  <div class="glow" aria-hidden="true"></div>
+  <span class="tag">06 / The Spotlight — the cursor is the stage light</span>
+</section>
+
+<script>
+(() => {
+  /* curtain opens when overture is seen */
+  const ov = document.querySelector('.overture');
+  new IntersectionObserver((e, o) => {
+    if (e[0].isIntersecting) { setTimeout(() => ov.classList.add('open'), 500); o.disconnect(); }
+  }, { threshold: .5 }).observe(ov);
+
+  /* picker active state */
+  const links = [...document.querySelectorAll('.picker a')];
+  const secs = [...document.querySelectorAll('.lab-sec')];
+  new IntersectionObserver(es => {
+    es.forEach(e => {
+      if (!e.isIntersecting) return;
+      const i = secs.indexOf(e.target);
+      links.forEach((l, j) => l.classList.toggle('active', i === j));
+    });
+  }, { threshold: .55 }).observe && secs.forEach(s => {
+    new IntersectionObserver(es => {
+      es.forEach(e => {
+        if (!e.isIntersecting) return;
+        const i = secs.indexOf(e.target);
+        links.forEach((l, j) => l.classList.toggle('active', i === j));
+      });
+    }, { threshold: .55 }).observe(s);
+  });
+
+  /* spotlight: the light is the cursor.
+     mask coords are measured against the text block itself so the
+     bright circle is always centered exactly on the pointer. */
+  const sp = document.querySelector('.spotlight');
+  const lit = sp.querySelector('.lit');
+  const reveal = sp.querySelector('.reveal');
+  const glow = sp.querySelector('.glow');
+  const setLight = (cx, cy) => {
+    const rr = reveal.getBoundingClientRect();
+    lit.style.setProperty('--sx', (cx - rr.left) + 'px');
+    lit.style.setProperty('--sy', (cy - rr.top) + 'px');
+    const sr = sp.getBoundingClientRect();
+    glow.style.left = (cx - sr.left) + 'px';
+    glow.style.top = (cy - sr.top) + 'px';
+    glow.style.opacity = 1;
+  };
+  sp.addEventListener('pointermove', e => setLight(e.clientX, e.clientY), { passive: true });
+  sp.addEventListener('pointerleave', () => { glow.style.opacity = 0; });
+
+  /* touch devices: slow autonomous sweep across the headline */
+  if (matchMedia('(hover:none)').matches) {
+    const sweep = t => {
+      const rr = reveal.getBoundingClientRect();
+      if (rr.bottom > 0 && rr.top < innerHeight) {
+        const x = rr.left + rr.width * (0.5 + 0.38 * Math.sin(t / 2400));
+        const y = rr.top + rr.height * (0.5 + 0.25 * Math.cos(t / 3100));
+        setLight(x, y);
+      }
+      requestAnimationFrame(sweep);
+    };
+    requestAnimationFrame(sweep);
+  }
+})();
+</script>
+</body>
+</html>

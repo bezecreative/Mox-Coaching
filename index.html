@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MOX × Opera Idaho — A Season Proposal</title>
+<meta name="description" content="A 6-month marketing partnership proposal, prepared exclusively for Opera Idaho by Mox Collective.">
+<link rel="icon" type="image/png" href="assets/Mox_M_Red.png">
+<style>
+/* ============================================================
+   MOX × OPERA IDAHO — PROPOSAL NO. 001 (v2)
+   Concept: a night at the theater.
+   Darkness → spotlight → house lights up → three acts → dark bow.
+   One idea per screen.
+   ============================================================ */
+@font-face { font-family:'Indivisible'; src:url('fonts/Indivisible-Regular.woff2') format('woff2'); font-weight:400; font-display:swap; }
+@font-face { font-family:'Indivisible'; src:url('fonts/Indivisible-Bold.woff2') format('woff2'); font-weight:700; font-display:swap; }
+@font-face { font-family:'Gyst'; src:url('fonts/Gyst.otf') format('opentype'); font-weight:400; font-display:swap; }
+@font-face { font-family:'Gyst'; src:url('fonts/Gyst-Italic.ttf') format('truetype'); font-weight:400; font-style:italic; font-display:swap; }
+@font-face { font-family:'Gyst'; src:url('fonts/Gyst-Light.ttf') format('truetype'); font-weight:300; font-display:swap; }
+@font-face { font-family:'Gyst'; src:url('fonts/Gyst-LightItalic.ttf') format('truetype'); font-weight:300; font-style:italic; font-display:swap; }
+
+:root{
+  --night:#0a0908;
+  --charcoal:#121212;
+  --oxide:#460400; --cinnamon:#901100; --vermillion:#b91800;
+  --terracotta:#d25128; --sienna:#f3763e;
+  --stone:#bfbfbf; --linen:#f0ede6;
+  --sans:'Indivisible', Arial, sans-serif;
+  --serif:'Gyst', Georgia, serif;
+  --mono:ui-monospace,'Cascadia Mono',Consolas,monospace;
+  --su:min(calc(100vw/1920), calc(100vh/1000));
+  --pad:calc(60*var(--su));
+  --ease:cubic-bezier(.19,1,.22,1);
+}
+@media (max-width:767.98px){ :root{ --su:calc(100vw/430); --pad:calc(22*var(--su)); } }
+
+*{margin:0;padding:0;box-sizing:border-box;}
+html{ scroll-behavior:smooth; }
+body{
+  font-family:var(--sans); background:var(--night); color:var(--linen);
+  font-size:calc(19*var(--su)); line-height:1.6; -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+img{max-width:100%;display:block;}
+a{color:inherit;}
+::selection{ background:var(--vermillion); color:var(--linen); }
+
+.mono{ font-family:var(--mono); font-size:calc(11.5*var(--su)); letter-spacing:.14em; text-transform:uppercase; }
+
+/* gentle reveal — the only scroll effect on the light pages */
+.rv{ opacity:0; transform:translateY(calc(26*var(--su))); transition:opacity 1s var(--ease), transform 1.1s var(--ease); }
+.rv.on{ opacity:1; transform:none; }
+
+/* ---------- fixed header ---------- */
+header{
+  position:fixed; inset:0 0 auto 0; z-index:100;
+  display:flex; justify-content:space-between; align-items:center;
+  padding:calc(20*var(--su)) var(--pad);
+  mix-blend-mode:difference; color:#fff;
+}
+header img{ height:calc(26*var(--su)); width:auto; }
+header nav{ display:flex; gap:calc(30*var(--su)); }
+header nav a{ text-decoration:none; opacity:.75; transition:opacity .3s; }
+header nav a:hover{ opacity:1; }
+@media (max-width:767.98px){ header nav{ display:none } }
+
+/* ============ ACT 0 · THE DARK (spotlight hero) ============ */
+.hero{
+  min-height:100vh; min-height:100svh; position:relative; overflow:hidden;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  text-align:center; cursor:none;
+  padding:0 var(--pad);
+}
+.hero h1{
+  font-size:calc(100*var(--su)); font-weight:700; text-transform:uppercase;
+  line-height:1.02; letter-spacing:-.01em; color:rgba(240,237,230,.07);
+}
+.reveal{ position:relative; }
+.lit{
+  position:absolute; inset:0; pointer-events:none;
+  -webkit-mask-image:radial-gradient(circle calc(300*var(--su)*var(--srs,1)) at var(--sx,-999px) var(--sy,-999px), #000 0%, #000 30%, transparent 80%);
+          mask-image:radial-gradient(circle calc(300*var(--su)*var(--srs,1)) at var(--sx,-999px) var(--sy,-999px), #000 0%, #000 30%, transparent 80%);
+}
+.lit h1{ color:var(--linen); }
+.glow{
+  position:absolute; left:0; top:0; z-index:1; pointer-events:none;
+  width:calc(680*var(--su)); aspect-ratio:1; border-radius:50%;
+  background:radial-gradient(circle, rgba(240,237,230,.12) 0%, rgba(240,237,230,.04) 40%, transparent 70%);
+  transform:translate(-50%,-50%); opacity:0; transition:opacity .6s;
+}
+.hero .always{
+  margin-top:calc(42*var(--su)); position:relative; z-index:2;
+  font-family:var(--serif); font-style:italic; font-weight:300;
+  font-size:calc(30*var(--su)); color:var(--sienna);
+}
+.hero .meta{
+  position:absolute; bottom:calc(28*var(--su)); left:var(--pad); right:var(--pad);
+  display:flex; justify-content:space-between; opacity:.45; z-index:2;
+}
+@media (max-width:767.98px){ .hero .meta span:last-child{ display:none } }
+
+/* ============ IN GOOD COMPANY (client logos, dark) ============ */
+.trusted{
+  background:var(--night); padding:calc(70*var(--su)) var(--pad) calc(90*var(--su));
+  text-align:center;
+}
+.trusted .mono{ opacity:.45; }
+.trusted .logos{
+  margin:calc(50*var(--su)) auto 0; max-width:calc(1280*var(--su));
+  display:flex; flex-wrap:wrap; justify-content:center; align-items:center;
+  column-gap:calc(64*var(--su)); row-gap:calc(44*var(--su));
+}
+.trusted .logos img{
+  height:calc(34*var(--su)); width:auto; max-width:calc(150*var(--su)); object-fit:contain;
+  filter:grayscale(1) brightness(1.7); opacity:.65;
+  transition:opacity .35s, filter .35s;
+}
+.trusted .logos img.tall{ height:calc(52*var(--su)); }
+.trusted .logos img:hover{ opacity:1; filter:grayscale(0) brightness(1); }
+@media (max-width:767.98px){
+  .trusted .logos{ column-gap:calc(34*var(--su)); row-gap:calc(28*var(--su)); }
+  .trusted .logos img{ height:calc(26*var(--su)); }
+  .trusted .logos img.tall{ height:calc(40*var(--su)); }
+}
+
+/* short dawn — night to paper, quick */
+.dawn{ height:24vh; background:linear-gradient(180deg, var(--night) 0%, #6e675e 62%, var(--linen) 100%); }
+
+/* ============ LIGHT PAGES (shared) ============ */
+.paper{ background:var(--linen); color:var(--charcoal); padding:calc(150*var(--su)) var(--pad); }
+.paper + .paper{ padding-top:calc(40*var(--su)); }
+.act-label{
+  display:flex; justify-content:space-between; align-items:baseline;
+  border-top:1px solid rgba(18,18,18,.35);
+  padding-top:calc(14*var(--su)); margin-bottom:calc(80*var(--su));
+}
+.act-label .mono{ opacity:.6; }
+.paper h2{
+  font-size:calc(88*var(--su)); font-weight:700; text-transform:uppercase;
+  line-height:.98; letter-spacing:-.012em;
+}
+.paper h2 em{ font-family:var(--serif); font-weight:300; text-transform:none; font-style:italic; color:var(--cinnamon); }
+
+/* premise */
+.premise .lead{
+  margin-top:calc(60*var(--su));
+  font-family:var(--serif); font-weight:300;
+  font-size:calc(34*var(--su)); line-height:1.5;
+  max-width:calc(1080*var(--su));
+}
+.premise .lead em{ font-style:italic; color:var(--cinnamon); }
+.premise .cols{
+  margin-top:calc(56*var(--su));
+  display:grid; grid-template-columns:1fr 1fr; gap:calc(56*var(--su));
+  max-width:calc(1200*var(--su));
+}
+@media (max-width:767.98px){ .premise .cols{ grid-template-columns:1fr; gap:calc(28*var(--su)); } }
+.premise .cols p{ font-size:calc(18*var(--su)); opacity:.85; }
+.premise .facts{
+  margin-top:calc(70*var(--su));
+  display:flex; gap:calc(18*var(--su)); align-items:baseline; flex-wrap:wrap;
+  color:var(--cinnamon);
+}
+.premise .facts i{ font-style:normal; color:rgba(18,18,18,.35); }
+
+/* season — three acts, program style */
+.acts{ margin-top:calc(20*var(--su)); }
+.act-row{
+  display:grid; grid-template-columns:calc(220*var(--su)) 1fr 1.4fr; gap:calc(40*var(--su));
+  padding:calc(44*var(--su)) 0;
+  border-bottom:1px solid rgba(18,18,18,.25);
+  align-items:baseline;
+}
+.act-row:first-child{ border-top:1px solid rgba(18,18,18,.25); }
+@media (max-width:767.98px){ .act-row{ grid-template-columns:1fr; gap:calc(10*var(--su)); } }
+.act-row .when{ display:flex; flex-direction:column; gap:calc(6*var(--su)); }
+.act-row .when b{ font-weight:700; }
+.act-row .when .mono{ color:var(--cinnamon); }
+.act-row h3{
+  font-family:var(--serif); font-weight:400; font-size:calc(40*var(--su)); line-height:1.1;
+}
+.act-row h3 em{ font-style:italic; font-weight:300; }
+.act-row p{ font-size:calc(18*var(--su)); opacity:.85; }
+
+/* tiers — editorial columns */
+.tiers-intro{ margin-top:calc(50*var(--su)); max-width:calc(880*var(--su)); font-size:calc(20*var(--su)); opacity:.85; }
+.tiers{
+  margin-top:calc(80*var(--su));
+  display:grid; grid-template-columns:1fr 1fr 1fr;
+}
+@media (max-width:1023.98px){ .tiers{ grid-template-columns:1fr; } }
+.tier{
+  padding:calc(40*var(--su)) calc(44*var(--su));
+  border-left:1px solid rgba(18,18,18,.25);
+  display:flex; flex-direction:column; gap:calc(26*var(--su));
+}
+.tier:last-child{ border-right:1px solid rgba(18,18,18,.25); }
+@media (max-width:1023.98px){
+  .tier{ border:0; border-top:1px solid rgba(18,18,18,.25); padding:calc(40*var(--su)) 0; }
+  .tier:last-child{ border-right:0; border-bottom:1px solid rgba(18,18,18,.25); }
+}
+.tier .no{ display:flex; justify-content:space-between; opacity:.55; }
+.tier h3{ font-size:calc(34*var(--su)); font-weight:700; text-transform:uppercase; line-height:1; }
+.tier h3 em{
+  display:block; font-family:var(--serif); font-weight:300; font-style:italic; text-transform:none;
+  font-size:calc(20*var(--su)); margin-bottom:calc(8*var(--su)); color:rgba(18,18,18,.55);
+}
+.tier .price{ font-size:calc(30*var(--su)); font-weight:700; }
+.tier .price small{ font-size:.5em; font-weight:400; opacity:.55; }
+.tier .sub{ font-size:calc(16.5*var(--su)); opacity:.8; }
+.tier ul{ list-style:none; display:flex; flex-direction:column; gap:calc(18*var(--su)); margin-top:calc(6*var(--su)); }
+.tier li b{
+  display:flex; justify-content:space-between; gap:calc(12*var(--su));
+  font-weight:700; font-size:calc(15.5*var(--su)); text-transform:uppercase; letter-spacing:.02em;
+}
+.tier li b span{ font-family:var(--mono); font-size:calc(11*var(--su)); letter-spacing:.08em; color:var(--cinnamon); white-space:nowrap; }
+.tier li p{ font-size:calc(15*var(--su)); opacity:.7; margin-top:.3em; }
+.tier.reco{ position:relative; background:#fff; box-shadow:0 0 0 1px var(--vermillion); }
+@media (max-width:1023.98px){ .tier.reco{ padding:calc(40*var(--su)) calc(24*var(--su)); } }
+.tier.reco .flag{
+  position:absolute; top:calc(-13*var(--su)); left:calc(44*var(--su));
+  background:var(--vermillion); color:var(--linen);
+  padding:calc(4*var(--su)) calc(12*var(--su));
+}
+/* nonprofit toggle */
+.np-toggle{
+  margin-top:calc(46*var(--su));
+  display:flex; align-items:center; gap:calc(14*var(--su));
+}
+.np-toggle .switch{
+  width:calc(46*var(--su)); height:calc(24*var(--su)); border-radius:calc(24*var(--su));
+  border:1px solid rgba(18,18,18,.45); background:transparent; cursor:pointer;
+  position:relative; padding:0; transition:background .3s, border-color .3s;
+}
+.np-toggle .switch::after{
+  content:''; position:absolute; top:calc(3*var(--su)); left:calc(3*var(--su));
+  width:calc(16*var(--su)); height:calc(16*var(--su)); border-radius:50%;
+  background:var(--charcoal); transition:transform .3s var(--ease), background .3s;
+}
+.np-toggle .switch[aria-checked="true"]{ background:var(--vermillion); border-color:var(--vermillion); }
+.np-toggle .switch[aria-checked="true"]::after{ transform:translateX(calc(22*var(--su))); background:var(--linen); }
+.np-toggle label{ cursor:pointer; font-size:calc(16*var(--su)); opacity:.8; }
+.np-toggle .mono{ color:var(--cinnamon); display:none; }
+.np-on .np-toggle .mono{ display:inline; }
+.price s{
+  font-size:calc(16*var(--su)); font-weight:400; opacity:.45; margin-left:.5em;
+  display:none; text-decoration-color:var(--vermillion);
+}
+.np-on .price s{ display:inline; }
+
+/* ============ THE BOW (dark closing) ============ */
+.bow{
+  background:var(--night); color:var(--linen); position:relative; overflow:hidden;
+  min-height:88vh; display:flex; flex-direction:column; justify-content:center;
+  padding:calc(140*var(--su)) var(--pad);
+}
+.bow::before{ /* a pool of light that drifts lazily toward the cursor */
+  content:''; position:absolute; pointer-events:none;
+  left:var(--px,50%); top:var(--py,58%); width:calc(1100*var(--su)); aspect-ratio:1.4;
+  transform:translate(-50%,-50%);
+  background:radial-gradient(50% 50% at 50% 50%, rgba(240,237,230,.10) 0%, rgba(240,237,230,.03) 45%, transparent 72%);
+}
+/* the logo, floating in the light */
+.m3d-wrap{
+  width:calc(120*var(--su)); margin:0 auto calc(40*var(--su));
+  perspective:900px; position:relative;
+}
+.m3d{ position:relative; transform-style:preserve-3d; }
+.m3d img{ width:100%; height:auto; display:block; }
+.bow .inner{ position:relative; text-align:center; }
+.bow h2{
+  font-size:calc(64*var(--su)); font-weight:700; text-transform:uppercase; line-height:1.06; letter-spacing:-.01em;
+  max-width:calc(1240*var(--su)); margin:0 auto;
+}
+.bow h2 em{ font-family:var(--serif); font-weight:300; font-style:italic; text-transform:none; color:var(--sienna); }
+.bow .cta{
+  display:inline-block; margin-top:calc(60*var(--su));
+  font-size:calc(24*var(--su)); font-weight:700; text-transform:uppercase; letter-spacing:.04em;
+  color:var(--linen); text-decoration:none;
+  border-bottom:calc(3*var(--su)) solid var(--vermillion);
+  padding-bottom:calc(8*var(--su));
+  transition:color .3s, border-color .3s;
+}
+.bow .cta:hover{ color:var(--sienna); border-color:var(--sienna); }
+.bow .valid{ margin-top:calc(28*var(--su)); opacity:.45; }
+
+/* footer */
+footer{
+  background:var(--night); border-top:1px solid rgba(240,237,230,.14);
+  padding:calc(44*var(--su)) var(--pad);
+  display:flex; justify-content:space-between; align-items:center; gap:calc(20*var(--su)); flex-wrap:wrap;
+}
+footer img{ height:calc(30*var(--su)); width:auto; }
+footer .links{ display:flex; gap:calc(28*var(--su)); }
+footer a{ text-decoration:none; opacity:.7; transition:opacity .3s; }
+footer a:hover{ opacity:1; }
+footer .credo{ opacity:.4; }
+@media (max-width:767.98px){ footer{ flex-direction:column; align-items:flex-start } }
+
+/* masked line-rise for section headlines */
+h2.mask{ overflow:hidden; }
+h2.mask .ml{ display:block; transform:translateY(112%); transition:transform 1.25s var(--ease); }
+h2.mask.on .ml{ transform:none; }
+
+/* the lead illuminates word by word as you scroll */
+.premise .lead .w{ opacity:.16; transition:opacity .35s linear; }
+.premise .lead .w.on{ opacity:1; }
+
+/* six-month tick track per phase */
+.mticks{ display:flex; gap:calc(5*var(--su)); margin-top:calc(10*var(--su)); }
+.mticks i{
+  width:calc(16*var(--su)); height:calc(4*var(--su));
+  background:rgba(18,18,18,.15); transition:background .45s;
+}
+.mticks i:nth-child(2){ transition-delay:.07s } .mticks i:nth-child(3){ transition-delay:.14s }
+.mticks i:nth-child(4){ transition-delay:.21s } .mticks i:nth-child(5){ transition-delay:.28s }
+.mticks i:nth-child(6){ transition-delay:.35s }
+.act-row.on .mticks i.in, .act-row:hover .mticks i.in{ background:var(--vermillion); }
+
+/* stage light falls on the card under your cursor */
+@media (hover:hover){
+  .tier::after{
+    content:''; position:absolute; inset:0; pointer-events:none; opacity:0; transition:opacity .45s;
+    background:radial-gradient(circle calc(280*var(--su)) at var(--mx,50%) var(--my,50%), rgba(185,24,0,.07), transparent 72%);
+  }
+  .tier{ position:relative; }
+  .tier:hover::after{ opacity:1; }
+}
+
+@media (hover:none){ .hero{ cursor:auto } }
+@media (prefers-reduced-motion:reduce){
+  *{ transition:none !important; animation:none !important; }
+  .rv{ opacity:1 !important; transform:none !important; }
+  .lit{ -webkit-mask-image:none; mask-image:none; }
+  .hero h1{ color:var(--linen); }
+  h2.mask .ml{ transform:none !important; }
+  .premise .lead .w{ opacity:1 !important; }
+  .act-row .mticks i.in{ background:var(--vermillion); }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <a href="#top" aria-label="Mox Collective"><img src="assets/Mox_Logo_White.png" alt="MOX"></a>
+  <nav class="mono">
+    <a href="#premise">The Premise</a>
+    <a href="#season">The Season</a>
+    <a href="#tiers">Three Ways In</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<!-- ACT 0 · the dark -->
+<section class="hero" id="top">
+  <div class="reveal">
+    <h1>Some agencies<br>keep you in the dark.</h1>
+    <div class="lit" aria-hidden="true">
+      <h1>Some agencies<br>keep you in the dark.</h1>
+    </div>
+  </div>
+  <p class="always">We hand you the lights.</p>
+  <div class="glow" aria-hidden="true"></div>
+  <div class="meta mono">
+    <span>Proposal № 001 — prepared for Opera Idaho</span>
+    <span>Mox Collective · Boise, Idaho · 07/2026</span>
+  </div>
+</section>
+
+<!-- in good company -->
+<section class="trusted">
+  <span class="mono">In good company — brands we’ve moved</span>
+  <div class="logos">
+    <img src="assets/logos/logo-02.png" alt="Sockeye Brewing" class="tall">
+    <img src="assets/logos/logo-03.svg" alt="">
+    <img src="assets/logos/logo-04.png" alt="7-Eleven" class="tall">
+    <img src="assets/logos/logo-05.png" alt="">
+    <img src="assets/logos/logo-06.png" alt="In Time Tec">
+    <img src="assets/logos/logo-07.svg" alt="">
+    <img src="assets/logos/logo-08.png" alt="" class="tall">
+    <img src="assets/logos/logo-09.png" alt="Athletic Club Boise" class="tall">
+    <img src="assets/logos/logo-10.webp" alt="">
+    <img src="assets/logos/logo-11.webp" alt="Speeders">
+    <img src="assets/logos/logo-12.png" alt="">
+  </div>
+</section>
+<div class="dawn" aria-hidden="true"></div>
+
+<!-- ACT I · the premise -->
+<section class="paper premise" id="premise">
+  <div class="act-label"><span class="mono">01</span><span class="mono">The Premise</span></div>
+  <h2 class="mask">Step into your <em>next</em> season.</h2>
+  <p class="lead" id="lead">Most marketing agencies love the endless retainer. <em>We don’t.</em> We believe marketing should operate in seasons — a beginning, a build, and a strong finish.</p>
+  <div class="cols rv">
+    <p>We built Mox to help brands make major shifts. You cannot guess your way to good work, and you shouldn’t pay a monthly fee just to tread water. We are not here to lock you into an aimless contract — over six months, we partner with your team, hit predefined KPIs, and build a self-sufficient marketing machine you can actually run.</p>
+    <p>We approach it with one primary rule: we make work that works. It must be beautiful — but that isn’t enough. We focus on the truth of your business and set a course that leads to real revenue and real audience growth.</p>
+  </div>
+  <div class="facts mono rv"><span>6 months</span><i>·</i><span>3 ways in</span><i>·</i><span>1 goal — self-sufficiency</span></div>
+</section>
+
+<!-- ACT II · the season -->
+<section class="paper" id="season">
+  <div class="act-label"><span class="mono">02</span><span class="mono">The Season — empower, don’t entrap</span></div>
+  <h2 class="mask">One season. <em>Three phases.</em></h2>
+  <p class="tiers-intro rv">We don’t believe in holding your strategy hostage. Every tier follows the same six-month trajectory — what changes is the firepower we bring and how much of the machine we run for you.</p>
+  <div class="acts rv">
+    <div class="act-row">
+      <div class="when"><b>Phase 01</b><span class="mono">Month 01</span>
+        <span class="mticks" aria-hidden="true"><i class="in"></i><i></i><i></i><i></i><i></i><i></i></span></div>
+      <h3>Audit <em>&amp;</em> Align</h3>
+      <p>We replace aesthetic guesswork with measurable data. We define the KPIs, structure the campaigns, and build the playbook your season will run on.</p>
+    </div>
+    <div class="act-row">
+      <div class="when"><b>Phase 02</b><span class="mono">Months 02–05</span>
+        <span class="mticks" aria-hidden="true"><i></i><i class="in"></i><i class="in"></i><i class="in"></i><i class="in"></i><i></i></span></div>
+      <h3>Execute <em>&amp;</em> Engineer</h3>
+      <p>We execute the work — design the assets, launch the campaigns — and train your internal team on the systems while they’re live.</p>
+    </div>
+    <div class="act-row">
+      <div class="when"><b>Phase 03</b><span class="mono">Month 06</span>
+        <span class="mticks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i class="in"></i></span></div>
+      <h3>Review <em>&amp;</em> Release</h3>
+      <p>We review performance against our KPIs, hand over the finalized systems, and graduate your team. The machine is yours.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ACT III · three ways in -->
+<section class="paper" id="tiers">
+  <div class="act-label"><span class="mono">03</span><span class="mono">Pick your format</span></div>
+  <h2 class="mask">Three ways <em>in.</em></h2>
+  <p class="tiers-intro rv">Three ways we can partner — based on the level of strategic oversight and dedicated production your team requires right now.</p>
+
+  <div class="np-toggle rv">
+    <button class="switch" id="npSwitch" role="switch" aria-checked="false" aria-labelledby="npLabel"></button>
+    <label id="npLabel" for="npSwitch">Nonprofit? Take 15% off.</label>
+    <span class="mono">— discount applied</span>
+  </div>
+
+  <div class="tiers rv">
+    <article class="tier">
+      <div class="no mono"><span>Tier 01</span><span>8.5 hrs / mo</span></div>
+      <h3><em>The</em>Navigator</h3>
+      <div class="price"><span class="amt" data-base="1500">$1,500</span> <small>/ month</small><s>$1,500</s></div>
+      <p class="sub">For organizations with execution bandwidth that need high-level direction, accountability, and occasional design polish.</p>
+      <ul>
+        <li><b>Coaching <span>2 hrs/mo</span></b><p>Bi-weekly 60-minute strategy calls to review performance, clear bottlenecks, and map the next sprint.</p></li>
+        <li><b>Strategy &amp; Prep <span>4 hrs/mo</span></b><p>Analytics review, campaign roadmap updates, and action plans for your internal team.</p></li>
+        <li><b>Production <span>2.5 hrs/mo</span></b><p>Light, targeted support — auditing high-stakes assets or setting up reusable templates.</p></li>
+      </ul>
+    </article>
+
+    <article class="tier reco">
+      <span class="flag mono">Popular</span>
+      <div class="no mono"><span>Tier 02</span><span>17 hrs / mo</span></div>
+      <h3><em>The</em>Co-Pilot</h3>
+      <div class="price"><span class="amt" data-base="3000">$3,000</span> <small>/ month</small><s>$3,000</s></div>
+      <p class="sub">The sweet spot. We serve as the strategic engine driving your seasonal campaigns and launches, with your team handling day-to-day execution.</p>
+      <ul>
+        <li><b>Consulting <span>4 hrs/mo</span></b><p>Weekly 60-minute syncs for campaign planning, sprint reviews, and team accountability.</p></li>
+        <li><b>Strategy &amp; Prep <span>8 hrs/mo</span></b><p>Campaign playbooks, email automations, customer journey mapping, and pre-meeting prep.</p></li>
+        <li><b>Production <span>5 hrs/mo</span></b><p>Core anchor assets — hero graphics for a launch, key art your staff can adapt.</p></li>
+      </ul>
+    </article>
+
+    <article class="tier">
+      <div class="no mono"><span>Tier 03</span><span>28.5 hrs / mo</span></div>
+      <h3><em>The</em>Fractional CMO</h3>
+      <div class="price"><span class="amt" data-base="5000">$5,000</span> <small>/ month</small><s>$5,000</s></div>
+      <p class="sub">True executive leadership. We manage your marketing function, direct your internal staff, and report to executive leadership.</p>
+      <ul>
+        <li><b>Leadership &amp; Syncs <span>8 hrs/mo</span></b><p>Weekly internal marketing meetings, plus alignment syncs with executive leadership.</p></li>
+        <li><b>Strategy &amp; Prep <span>13.5 hrs/mo</span></b><p>Rebuilding channels, reporting infrastructure, budget oversight, and performance audits.</p></li>
+        <li><b>Production <span>7 hrs/mo</span></b><p>Complex assets only — site redesign components, sales decks, launch collateral.</p></li>
+      </ul>
+    </article>
+  </div>
+
+</section>
+
+<!-- the bow -->
+<section class="bow" id="contact">
+  <div class="inner">
+    <div class="m3d-wrap rv" aria-hidden="true">
+      <div class="m3d" id="m3d">
+        <img src="assets/Mox_Logo_White.png" alt="">
+      </div>
+    </div>
+    <h2 class="mask">When it’s time to step into the unknown, <em>step into it boldly.</em></h2>
+    <a class="cta rv" href="mailto:jonah@wearemox.com?subject=Opera%20Idaho%20%C3%97%20Mox%20%E2%80%94%20Let%E2%80%99s%20Build%20Our%20Season">Let’s build your season</a>
+    <p class="valid mono rv">Proposal № 001 · issued 07/2026 · valid 30 days</p>
+  </div>
+</section>
+
+<footer>
+  <img src="assets/Mox_Logo_Red.png" alt="Mox Collective">
+  <div class="links mono">
+    <a href="mailto:jonah@wearemox.com">jonah@wearemox.com</a>
+    <a href="https://www.wearemox.com" target="_blank" rel="noopener">wearemox.com</a>
+  </div>
+  <span class="credo mono">Train like athletes · think like creatives · work like engineers</span>
+</footer>
+
+<script>
+(() => {
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---- hero spotlight: choreographed, then handed to the cursor ----
+     On load the light performs one slow sweep across the headline,
+     then follows the pointer with lerped weight and a breathing radius. */
+  const sp = document.querySelector('.hero');
+  const lit = sp.querySelector('.lit');
+  const reveal = sp.querySelector('.reveal');
+  const glow = sp.querySelector('.glow');
+  if (!reduced) {
+    let mode = matchMedia('(hover:none)').matches ? 'sweep' : 'intro';
+    let cur = null, tgt = null, glowVisible = true;
+    const t0 = performance.now();
+    sp.addEventListener('pointermove', e => {
+      if (mode !== 'sweep') mode = 'live';
+      tgt = { x: e.clientX, y: e.clientY }; glowVisible = true;
+    }, { passive: true });
+    sp.addEventListener('pointerleave', () => { glowVisible = false; });
+    const loop = now => {
+      requestAnimationFrame(loop);
+      const sr = sp.getBoundingClientRect();
+      if (sr.bottom < 0 || sr.top > innerHeight) return;
+      const rr = reveal.getBoundingClientRect();
+      if (mode === 'intro') {
+        const p = Math.min(Math.max((now - t0 - 500) / 2800, 0), 1);
+        const e = 1 - Math.pow(1 - p, 3);
+        tgt = { x: rr.left + rr.width * (0.06 + 0.88 * e),
+                y: rr.top + rr.height * (0.5 + 0.16 * Math.sin(e * Math.PI)) };
+        if (p >= 1) mode = 'idle';
+      } else if (mode === 'sweep') {
+        tgt = { x: rr.left + rr.width * (0.5 + 0.38 * Math.sin(now / 2400)),
+                y: rr.top + rr.height * (0.5 + 0.25 * Math.cos(now / 3100)) };
+      }
+      if (!tgt) return;
+      if (!cur) cur = { ...tgt };
+      cur.x += (tgt.x - cur.x) * 0.1;
+      cur.y += (tgt.y - cur.y) * 0.1;
+      lit.style.setProperty('--sx', (cur.x - rr.left) + 'px');
+      lit.style.setProperty('--sy', (cur.y - rr.top) + 'px');
+      lit.style.setProperty('--srs', 1 + 0.035 * Math.sin(now / 850));
+      glow.style.left = (cur.x - sr.left) + 'px';
+      glow.style.top = (cur.y - sr.top) + 'px';
+      glow.style.opacity = (mode === 'live' && !glowVisible) ? 0 : 1;
+    };
+    requestAnimationFrame(loop);
+  }
+
+  /* ---- premise lead: light passes through the text on scroll ---- */
+  const lead = document.getElementById('lead');
+  const wrapWords = node => {
+    [...node.childNodes].forEach(ch => {
+      if (ch.nodeType === 3) {
+        const frag = document.createDocumentFragment();
+        ch.textContent.split(/(\s+)/).forEach(part => {
+          if (/^\s+$/.test(part) || part === '') frag.append(part);
+          else { const s = document.createElement('span'); s.className = 'w'; s.textContent = part; frag.append(s); }
+        });
+        ch.replaceWith(frag);
+      } else if (ch.nodeType === 1) wrapWords(ch);
+    });
+  };
+  wrapWords(lead);
+  const words = [...lead.querySelectorAll('.w')];
+  let wTick = false;
+  const litWords = () => {
+    const r = lead.getBoundingClientRect();
+    const p = Math.min(Math.max((innerHeight * 0.86 - r.top) / (r.height + innerHeight * 0.32), 0), 1);
+    const n = Math.floor(p * words.length);
+    words.forEach((w, i) => w.classList.toggle('on', i <= n));
+  };
+  addEventListener('scroll', () => {
+    if (wTick) return; wTick = true;
+    requestAnimationFrame(() => { litWords(); wTick = false; });
+  }, { passive: true });
+  litWords();
+
+  /* ---- tier cards: stage light follows the cursor ---- */
+  if (matchMedia('(hover:hover)').matches && !reduced) {
+    document.querySelectorAll('.tier').forEach(card => {
+      card.addEventListener('pointermove', e => {
+        const r = card.getBoundingClientRect();
+        card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+        card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+      }, { passive: true });
+    });
+  }
+
+  /* ---- the bow: drifting pool of light, 3D logomark, magnetic CTA ---- */
+  const bow = document.querySelector('.bow');
+  const m3d = document.getElementById('m3d');
+  const cta = bow.querySelector('.cta');
+  [...m3d.children].forEach((img, i) => { img.style.transform = `translateZ(${i * 9}px)`; });
+  if (!reduced) {
+    let bm = null, pool = { x: .5, y: .58 }, rot = { x: 0, y: 0 }, mag = { x: 0, y: 0 };
+    bow.addEventListener('pointermove', e => { bm = { x: e.clientX, y: e.clientY }; }, { passive: true });
+    bow.addEventListener('pointerleave', () => { bm = null; });
+    const bloop = () => {
+      requestAnimationFrame(bloop);
+      const br = bow.getBoundingClientRect();
+      if (br.bottom < 0 || br.top > innerHeight) return;
+      const pt = bm ? { x: (bm.x - br.left) / br.width, y: (bm.y - br.top) / br.height } : { x: .5, y: .58 };
+      pool.x += (pt.x - pool.x) * 0.04;
+      pool.y += (pt.y - pool.y) * 0.04;
+      bow.style.setProperty('--px', (pool.x * 100) + '%');
+      bow.style.setProperty('--py', (pool.y * 100) + '%');
+      const rt = bm ? { x: ((bm.y / innerHeight) - .5) * -16, y: ((bm.x / innerWidth) - .5) * 18 } : { x: 0, y: 0 };
+      rot.x += (rt.x - rot.x) * 0.07;
+      rot.y += (rt.y - rot.y) * 0.07;
+      m3d.style.transform = `rotateX(${rot.x + 6}deg) rotateY(${rot.y - 8}deg)`;
+      const cr = cta.getBoundingClientRect();
+      let mt = { x: 0, y: 0 };
+      if (bm) {
+        const dx = bm.x - (cr.left + cr.width / 2), dy = bm.y - (cr.top + cr.height / 2);
+        if (Math.hypot(dx, dy) < 170) mt = { x: dx * 0.22, y: dy * 0.22 };
+      }
+      mag.x += (mt.x - mag.x) * 0.14;
+      mag.y += (mt.y - mag.y) * 0.14;
+      cta.style.transform = `translate(${mag.x}px, ${mag.y}px)`;
+    };
+    requestAnimationFrame(bloop);
+  }
+
+  /* nonprofit pricing toggle — 15% off across every tier */
+  const npSwitch = document.getElementById('npSwitch');
+  const tiersSec = document.getElementById('tiers');
+  const fmt = n => '$' + n.toLocaleString('en-US');
+  npSwitch.addEventListener('click', () => {
+    const on = npSwitch.getAttribute('aria-checked') !== 'true';
+    npSwitch.setAttribute('aria-checked', on);
+    tiersSec.classList.toggle('np-on', on);
+    document.querySelectorAll('.price .amt').forEach(a => {
+      const base = +a.dataset.base;
+      a.textContent = fmt(on ? Math.round(base * 0.85) : base);
+    });
+  });
+  document.getElementById('npLabel').addEventListener('click', () => npSwitch.click());
+
+  /* masked headlines: wrap content for the line-rise */
+  document.querySelectorAll('h2.mask').forEach(h => {
+    h.innerHTML = '<span class="ml">' + h.innerHTML + '</span>';
+  });
+
+  /* quiet fade-ups, headline rises, and month-tick ignition */
+  const io = new IntersectionObserver(es => {
+    es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.rv, h2.mask, .act-row').forEach(el => io.observe(el));
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MOX × Opera Idaho — Step Into Your Next Season</title>
+<meta name="description" content="A 6-month marketing partnership proposal, prepared exclusively for Opera Idaho by Mox Collective.">
+<link rel="icon" type="image/png" href="assets/Mox_M_Red.png">
+<style>
+/* ============================================================
+   MOX / OPERA IDAHO — PROPOSAL NO. 001
+   Design system: token-driven fluid scale, 12-col calc grid
+   Type: Indivisible (heading/body) · Gyst (accent serif) · mono (data)
+   ============================================================ */
+
+@font-face { font-family:'Indivisible'; src:url('fonts/Indivisible-Regular.woff2') format('woff2'); font-weight:400; font-style:normal; font-display:swap; }
+@font-face { font-family:'Indivisible'; src:url('fonts/Indivisible-Bold.woff2') format('woff2'); font-weight:700; font-style:normal; font-display:swap; }
+@font-face { font-family:'Gyst'; src:url('fonts/Gyst.otf') format('opentype'); font-weight:400; font-style:normal; font-display:swap; }
+@font-face { font-family:'Gyst'; src:url('fonts/Gyst-Italic.ttf') format('truetype'); font-weight:400; font-style:italic; font-display:swap; }
+@font-face { font-family:'Gyst'; src:url('fonts/Gyst-Light.ttf') format('truetype'); font-weight:300; font-style:normal; font-display:swap; }
+@font-face { font-family:'Gyst'; src:url('fonts/Gyst-LightItalic.ttf') format('truetype'); font-weight:300; font-style:italic; font-display:swap; }
+
+:root{
+  /* ---- palette (Mox Brand Guidelines Vol.01 2026) ---- */
+  --charcoal:#121212;
+  --ink:#0b0a09;
+  --oxide:#460400;
+  --cinnamon:#901100;
+  --vermillion:#b91800;
+  --terracotta:#d25128;
+  --sienna:#f3763e;
+  --stone:#bfbfbf;
+  --linen:#f0ede6;
+  --linen-dim:#e4e0d6;
+
+  /* ---- fluid screen unit: page scales like a poster ---- */
+  --su: min(calc(100vw / 1920), calc(100vh / 900));
+
+  /* ---- grid ---- */
+  --pad-x: calc(60 * var(--su));
+  --inner: calc(100vw - var(--pad-x) * 2);
+  --cols: 12;
+  --gap: calc(var(--inner) * 0.014);
+  --colw: calc((var(--inner) - (var(--cols) - 1) * var(--gap)) / var(--cols));
+
+  /* ---- type scale ---- */
+  --t-mega:  calc(172 * var(--su));
+  --t-h1:    calc(128 * var(--su));
+  --t-h2:    calc(72  * var(--su));
+  --t-h3:    calc(44  * var(--su));
+  --t-h4:    calc(30  * var(--su));
+  --t-body:  calc(21  * var(--su));
+  --t-body2: calc(17.5 * var(--su));
+  --t-mono:  calc(12.5  * var(--su));
+  --t-quote: calc(38  * var(--su));
+
+  --font-display:'Indivisible', Arial, sans-serif;
+  --font-serif:'Gyst', Georgia, serif;
+  --font-mono: ui-monospace, 'Cascadia Mono', 'SF Mono', Consolas, monospace;
+
+  --ease: cubic-bezier(.19,1,.22,1);
+}
+
+@media (max-width: 767.98px){
+  :root{
+    --su: calc(100vw / 420);
+    --pad-x: calc(20 * var(--su));
+    --cols: 4;
+    --t-mega: calc(66 * var(--su));
+    --t-h1: calc(52 * var(--su));
+    --t-h2: calc(38 * var(--su));
+    --t-h3: calc(28 * var(--su));
+    --t-h4: calc(22 * var(--su));
+    --t-body: calc(17 * var(--su));
+    --t-body2: calc(15.5 * var(--su));
+    --t-mono: calc(11.5 * var(--su));
+    --t-quote: calc(24 * var(--su));
+  }
+}
+
+*{ margin:0; padding:0; box-sizing:border-box; }
+html{ scroll-behavior:smooth; }
+body{
+  background:var(--charcoal);
+  color:var(--linen);
+  font-family:var(--font-display);
+  font-size:var(--t-body);
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+::selection{ background:var(--vermillion); color:var(--linen); }
+img{ max-width:100%; display:block; }
+a{ color:inherit; }
+
+/* film grain over everything */
+body::after{
+  content:''; position:fixed; inset:-50%; z-index:2000; pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+  opacity:.05; animation:grain 900ms steps(2) infinite;
+}
+@keyframes grain{ 0%{transform:translate(0,0)} 25%{transform:translate(-2%,3%)} 50%{transform:translate(3%,-2%)} 75%{transform:translate(-3%,-3%)} 100%{transform:translate(2%,2%)} }
+
+/* ---------- utility ---------- */
+.mono{
+  font-family:var(--font-mono);
+  font-size:var(--t-mono);
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+.serif-it{ font-family:var(--font-serif); font-style:italic; font-weight:300; }
+.section{ padding:calc(140*var(--su)) var(--pad-x); position:relative; }
+.section-head{
+  display:flex; justify-content:space-between; align-items:baseline;
+  border-top:1px solid rgba(240,237,230,.25);
+  padding-top:calc(16*var(--su));
+  margin-bottom:calc(70*var(--su));
+  gap:var(--gap);
+}
+.light .section-head{ border-top-color:rgba(18,18,18,.3); }
+
+/* reveal animations */
+.rv{ opacity:0; transform:translateY(calc(40*var(--su))); transition:opacity 1s var(--ease), transform 1.2s var(--ease); }
+.rv.on{ opacity:1; transform:none; }
+.ln{ display:block; overflow:hidden; }
+.ln > span{ display:block; transform:translateY(110%); transition:transform 1.1s var(--ease); }
+.on .ln > span, .ln.on > span{ transform:none; }
+.ln:nth-child(2) > span{ transition-delay:.08s } .ln:nth-child(3) > span{ transition-delay:.16s } .ln:nth-child(4) > span{ transition-delay:.24s }
+
+/* ============ HEADER ============ */
+header{
+  position:fixed; top:0; left:0; right:0; z-index:1000;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:calc(18*var(--su)) var(--pad-x);
+  mix-blend-mode:difference;
+}
+header .logo img{ height:calc(30*var(--su)); width:auto; }
+header nav{ display:flex; gap:calc(28*var(--su)); }
+header nav a{ text-decoration:none; position:relative; }
+header nav a::after{
+  content:''; position:absolute; left:0; bottom:-4px; height:1px; width:100%;
+  background:currentColor; transform:scaleX(0); transform-origin:right;
+  transition:transform .5s var(--ease);
+}
+header nav a:hover::after{ transform:scaleX(1); transform-origin:left; }
+@media (max-width:767.98px){ header nav{ display:none } }
+
+/* ============ TICKER ============ */
+.ticker{
+  position:fixed; bottom:0; left:0; right:0; z-index:900;
+  background:var(--vermillion); color:var(--linen);
+  overflow:hidden; white-space:nowrap;
+  border-top:1px solid var(--oxide);
+}
+.ticker-track{ display:inline-flex; animation:tick 28s linear infinite; padding:calc(8*var(--su)) 0; }
+.ticker span{ padding:0 calc(24*var(--su)); }
+@keyframes tick{ to{ transform:translateX(-50%);} }
+
+/* ============ HERO ============ */
+.hero{
+  min-height:100vh; min-height:100svh;
+  display:flex; flex-direction:column; justify-content:space-between;
+  padding:calc(110*var(--su)) var(--pad-x) calc(90*var(--su));
+  position:relative; overflow:hidden;
+  background:
+    radial-gradient(120% 90% at 85% 110%, var(--cinnamon) 0%, var(--oxide) 34%, transparent 62%),
+    radial-gradient(90% 70% at 100% 45%, rgba(185,24,0,.38) 0%, transparent 55%),
+    radial-gradient(150% 120% at -10% -20%, #1a1a1a 0%, var(--charcoal) 55%),
+    var(--charcoal);
+}
+.hero::before{ /* sweeping curve echoing the brand gradient art */
+  content:''; position:absolute; inset:0;
+  background:radial-gradient(65% 90% at 68% 108%, rgba(185,24,0,.5) 0%, rgba(70,4,0,.0) 60%);
+  filter:blur(40px);
+}
+.hero-meta{
+  display:grid; grid-template-columns:repeat(4,1fr); gap:var(--gap);
+  position:relative; z-index:3;
+}
+.hero-meta div{ border-left:1px solid rgba(240,237,230,.3); padding-left:calc(12*var(--su)); }
+.hero-meta b{ display:block; opacity:.55; font-weight:400; margin-bottom:.35em; }
+@media (max-width:767.98px){ .hero-meta{ grid-template-columns:repeat(2,1fr); row-gap:calc(20*var(--su)); } }
+
+.hero h1{
+  font-size:var(--t-mega); line-height:.94; font-weight:700;
+  text-transform:uppercase; letter-spacing:-.015em;
+  position:relative; z-index:3;
+  margin:calc(30*var(--su)) 0;
+}
+.hero h1 .indent{ padding-left:calc(var(--colw) * 2 + var(--gap) * 2); }
+.hero h1 em{ font-family:var(--font-serif); font-weight:300; letter-spacing:0; text-transform:none; }
+.hero-foot{
+  display:flex; justify-content:space-between; align-items:flex-end; gap:var(--gap);
+  position:relative; z-index:3;
+}
+.hero-foot p{ max-width:calc(var(--colw)*5 + var(--gap)*4); font-size:var(--t-body); }
+@media (max-width:767.98px){ .hero-foot{ flex-direction:column; align-items:flex-start; gap:calc(24*var(--su)); } .hero-foot p{ max-width:100% } }
+.scroll-cue{ display:flex; align-items:center; gap:calc(10*var(--su)); opacity:.7; }
+.scroll-cue i{
+  display:block; width:1px; height:calc(56*var(--su)); background:var(--linen);
+  transform-origin:top; animation:cue 2s var(--ease) infinite;
+}
+@keyframes cue{ 0%{transform:scaleY(0)} 45%{transform:scaleY(1); transform-origin:top} 55%{transform-origin:bottom; transform:scaleY(1)} 100%{transform-origin:bottom; transform:scaleY(0)} }
+
+/* the 3D logomark */
+.m3d-wrap{
+  position:absolute; z-index:2; right:calc(var(--colw)*1.2);
+  top:50%; translate:0 -50%;
+  width:calc(var(--colw)*3.4); aspect-ratio:1;
+  perspective:1200px; pointer-events:none;
+}
+.m3d{ position:absolute; inset:0; transform-style:preserve-3d; transition:transform .35s ease-out; }
+.m3d img{
+  position:absolute; inset:0; width:100%; height:100%; object-fit:contain;
+}
+.m3d img:last-child{ filter:none; }
+@media (max-width:767.98px){ .m3d-wrap{ opacity:.4; right:calc(-1*var(--colw)); width:calc(var(--colw)*3); } }
+
+/* ============ MARQUEE ============ */
+.marquee{
+  border-top:1px solid rgba(240,237,230,.2); border-bottom:1px solid rgba(240,237,230,.2);
+  overflow:hidden; white-space:nowrap; padding:calc(22*var(--su)) 0;
+  background:var(--charcoal); position:relative; z-index:5;
+}
+.marquee-track{ display:inline-flex; align-items:center; animation:tick 36s linear infinite; }
+.marquee-track span{
+  font-size:var(--t-h3); font-weight:700; text-transform:uppercase; letter-spacing:.02em; padding:0 calc(30*var(--su));
+}
+.marquee-track em{ font-family:var(--font-serif); font-weight:300; color:var(--terracotta); }
+.marquee-track img{ height:calc(34*var(--su)); width:auto; opacity:.9; }
+
+/* ============ MANIFESTO ============ */
+.manifesto .kicker{ color:var(--stone); }
+.manifesto h2{
+  font-size:var(--t-h1); line-height:1.02; font-weight:700; text-transform:uppercase; letter-spacing:-.01em;
+  max-width:calc(var(--colw)*10 + var(--gap)*9);
+}
+.manifesto h2 em{ font-family:var(--font-serif); font-weight:300; text-transform:none; color:var(--terracotta); }
+.wfade{ margin-top:calc(70*var(--su)); font-size:var(--t-quote); line-height:1.4; max-width:calc(var(--colw)*9 + var(--gap)*8); font-weight:400; }
+.wfade .w{ opacity:.14; transition:opacity .35s linear; }
+.wfade .w.lit{ opacity:1; }
+.manifesto-grid{
+  margin-top:calc(90*var(--su));
+  display:grid; grid-template-columns:repeat(3,1fr); gap:var(--gap);
+}
+@media (max-width:767.98px){ .manifesto-grid{ grid-template-columns:1fr; } }
+.stat-block{
+  border:1px solid rgba(240,237,230,.2); padding:calc(26*var(--su));
+  display:flex; flex-direction:column; gap:calc(46*var(--su));
+  background:linear-gradient(180deg, rgba(240,237,230,.02), rgba(240,237,230,0));
+  transition:border-color .4s;
+}
+.stat-block:hover{ border-color:var(--vermillion); }
+.stat-block .num{
+  font-size:calc(96*var(--su)); font-weight:700; line-height:1; letter-spacing:-.02em;
+}
+.stat-block .num small{ font-size:.35em; font-weight:400; letter-spacing:0; }
+.stat-block p{ font-size:var(--t-body2); opacity:.75; }
+
+/* ============ METHODOLOGY (sticky scrub) ============ */
+.method-outer{ height:340vh; position:relative; }
+.method-sticky{
+  position:sticky; top:0; height:100vh; height:100svh; overflow:hidden;
+  display:flex; flex-direction:column; justify-content:center;
+  padding:calc(120*var(--su)) var(--pad-x) calc(90*var(--su));
+  background:var(--linen); color:var(--charcoal);
+}
+.method-sticky .section-head{ position:absolute; top:calc(90*var(--su)); left:var(--pad-x); right:var(--pad-x); border-top-color:rgba(18,18,18,.3); margin-bottom:0; }
+.method-title{ font-size:var(--t-h2); font-weight:700; text-transform:uppercase; line-height:1; }
+.method-title em{ font-family:var(--font-serif); font-weight:300; text-transform:none; }
+.phases{
+  display:grid; grid-template-columns:repeat(3,1fr); gap:var(--gap);
+  margin-top:calc(40*var(--su));
+}
+@media (max-width:767.98px){ .phases{ grid-template-columns:1fr; gap:calc(10*var(--su)); } }
+.phase{
+  border:1px solid rgba(18,18,18,.35); padding:calc(28*var(--su));
+  opacity:.28; transition:opacity .5s, background .5s, border-color .5s;
+  min-height:calc(300*var(--su)); display:flex; flex-direction:column; gap:calc(16*var(--su));
+  background:transparent;
+}
+@media (max-width:767.98px){ .phase{ min-height:0 } }
+.phase.active{ opacity:1; background:var(--charcoal); color:var(--linen); border-color:var(--charcoal); }
+.phase .mono{ color:var(--vermillion); }
+.phase.active .mono{ color:var(--sienna); }
+.phase h3{ font-size:var(--t-h4); text-transform:uppercase; line-height:1.1; }
+.phase p{ font-size:var(--t-body2); opacity:.8; }
+/* month rail */
+.rail{ margin-top:calc(56*var(--su)); }
+.rail-track{ position:relative; height:1px; background:rgba(18,18,18,.3); }
+.rail-fill{ position:absolute; left:0; top:0; bottom:0; background:var(--vermillion); width:0%; }
+.rail-months{ display:flex; justify-content:space-between; margin-top:calc(12*var(--su)); }
+.rail-months span{ transition:color .3s; }
+.rail-months span.past{ color:var(--vermillion); }
+
+/* ============ TIERS ============ */
+.tiers-head h2{ font-size:var(--t-h1); font-weight:700; text-transform:uppercase; line-height:1; }
+.tiers-head h2 em{ font-family:var(--font-serif); font-weight:300; text-transform:none; color:var(--terracotta); }
+.tiers-head p{ max-width:calc(var(--colw)*6 + var(--gap)*5); margin-top:calc(24*var(--su)); opacity:.8; }
+.tier-grid{
+  display:grid; grid-template-columns:repeat(3,1fr); gap:var(--gap);
+  margin-top:calc(70*var(--su)); align-items:stretch;
+  perspective:1600px;
+}
+@media (max-width:1023.98px){ .tier-grid{ grid-template-columns:1fr; } }
+.tier{
+  border:1px solid rgba(240,237,230,.25);
+  background:linear-gradient(180deg, rgba(240,237,230,.03), rgba(240,237,230,0));
+  padding:calc(30*var(--su));
+  display:flex; flex-direction:column; gap:calc(24*var(--su));
+  position:relative; transition:transform .4s ease-out, border-color .4s;
+  transform-style:preserve-3d;
+}
+.tier:hover{ border-color:rgba(240,237,230,.6); }
+.tier.reco{
+  border-color:var(--vermillion);
+  background:linear-gradient(180deg, rgba(185,24,0,.12), rgba(70,4,0,.18));
+}
+.tier .flag{
+  position:absolute; top:calc(-1*var(--t-mono) - 10*var(--su)); left:calc(-1px);
+  background:var(--vermillion); color:var(--linen); padding:calc(5*var(--su)) calc(12*var(--su));
+}
+.tier-top{ display:flex; justify-content:space-between; align-items:baseline; border-bottom:1px solid rgba(240,237,230,.18); padding-bottom:calc(14*var(--su)); }
+.tier-top .mono{ opacity:.6 }
+.tier h3{ font-size:var(--t-h3); line-height:1; text-transform:uppercase; font-weight:700; }
+.tier h3 em{ font-family:var(--font-serif); font-weight:300; text-transform:none; display:block; font-size:.5em; margin-bottom:.4em; color:var(--stone); }
+.tier .price{ font-size:var(--t-h3); font-weight:700; letter-spacing:-.01em; }
+.tier .price small{ font-size:.4em; font-weight:400; opacity:.6; letter-spacing:.05em; }
+.tier .sub{ font-size:var(--t-body2); opacity:.78; min-height:calc(90*var(--su)); }
+@media (max-width:1023.98px){ .tier .sub{ min-height:0 } }
+.feat{ display:flex; flex-direction:column; gap:calc(16*var(--su)); }
+.feat li{ list-style:none; border-top:1px solid rgba(240,237,230,.14); padding-top:calc(14*var(--su)); }
+.feat b{ display:flex; justify-content:space-between; gap:var(--gap); font-weight:700; font-size:var(--t-body2); text-transform:uppercase; letter-spacing:.03em; }
+.feat b .mono{ color:var(--sienna); white-space:nowrap; }
+.feat p{ font-size:calc(var(--t-body2)*.92); opacity:.66; margin-top:.4em; }
+/* hour allocation bar */
+.alloc{ margin-top:auto; }
+.alloc .bar{ display:flex; height:calc(10*var(--su)); overflow:hidden; background:rgba(240,237,230,.12); }
+.alloc .bar i{ display:block; height:100%; transform:scaleX(0); transform-origin:left; transition:transform 1.2s var(--ease); }
+.on .alloc .bar i, .alloc.on .bar i{ transform:scaleX(1); }
+.alloc .bar i:nth-child(1){ background:var(--sienna); transition-delay:.1s }
+.alloc .bar i:nth-child(2){ background:var(--vermillion); transition-delay:.3s }
+.alloc .bar i:nth-child(3){ background:var(--terracotta); transition-delay:.5s }
+.alloc .legend{ display:flex; justify-content:space-between; margin-top:calc(8*var(--su)); opacity:.6; }
+.tier .total{ display:flex; justify-content:space-between; border-top:1px solid rgba(240,237,230,.18); padding-top:calc(12*var(--su)); }
+.tier .total b{ font-size:var(--t-h4); font-weight:700; }
+
+/* rate strip */
+.rate-strip{
+  margin-top:calc(80*var(--su));
+  border:1px solid rgba(240,237,230,.2);
+  display:flex; align-items:center; justify-content:space-between; gap:var(--gap);
+  padding:calc(24*var(--su)) calc(30*var(--su));
+  background:linear-gradient(90deg, rgba(185,24,0,.14), transparent 60%);
+}
+.rate-strip h4{ font-size:var(--t-h4); text-transform:uppercase; }
+.rate-strip h4 em{ font-family:var(--font-serif); font-weight:300; text-transform:none; color:var(--terracotta); }
+.rate-strip p{ font-size:var(--t-body2); opacity:.7; max-width:calc(var(--colw)*5); }
+@media (max-width:767.98px){ .rate-strip{ flex-direction:column; align-items:flex-start } .rate-strip p{ max-width:100% } }
+
+/* ============ SPEC TABLE ============ */
+.spec{ margin-top:calc(90*var(--su)); overflow-x:auto; }
+.spec table{ width:100%; border-collapse:collapse; min-width:720px; }
+.spec th, .spec td{
+  text-align:left; padding:calc(16*var(--su)) calc(18*var(--su));
+  border:1px solid rgba(240,237,230,.16); font-weight:400; font-size:var(--t-body2);
+  vertical-align:top;
+}
+.spec thead th{ font-weight:700; text-transform:uppercase; font-size:var(--t-body2); }
+.spec td:first-child{ font-family:var(--font-mono); font-size:var(--t-mono); letter-spacing:.08em; text-transform:uppercase; opacity:.6; white-space:nowrap; }
+.spec .hl{ background:rgba(185,24,0,.12); }
+.spec tbody tr:hover td{ background:rgba(240,237,230,.04); }
+.spec .hl:hover, .spec tbody tr:hover td.hl{ background:rgba(185,24,0,.18); }
+
+/* ============ CLOSING ============ */
+.closing{
+  min-height:92vh; display:flex; flex-direction:column; justify-content:center;
+  background:
+    radial-gradient(100% 120% at 50% 130%, var(--cinnamon) 0%, var(--oxide) 40%, transparent 75%),
+    var(--charcoal);
+  overflow:hidden;
+}
+.closing h2{
+  font-size:var(--t-h1); line-height:1; text-transform:uppercase; font-weight:700;
+  max-width:calc(var(--colw)*11);
+}
+.closing h2 em{ font-family:var(--font-serif); font-weight:300; text-transform:none; color:var(--sienna); }
+.closing p{ margin-top:calc(30*var(--su)); max-width:calc(var(--colw)*6); opacity:.85; }
+.cta{
+  margin-top:calc(50*var(--su));
+  display:inline-flex; align-items:center; gap:calc(16*var(--su));
+  background:var(--vermillion); color:var(--linen); text-decoration:none;
+  font-weight:700; text-transform:uppercase; letter-spacing:.04em; font-size:var(--t-h4);
+  padding:calc(22*var(--su)) calc(40*var(--su));
+  transition:background .3s, transform .3s var(--ease);
+  align-self:flex-start;
+}
+.cta:hover{ background:var(--terracotta); transform:translateY(calc(-4*var(--su))); }
+.cta svg{ width:1em; height:1em; }
+
+/* ============ FOOTER ============ */
+footer{
+  border-top:1px solid rgba(240,237,230,.2);
+  padding:calc(60*var(--su)) var(--pad-x) calc(90*var(--su));
+  position:relative;
+}
+.foot-grid{ display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:var(--gap); }
+@media (max-width:767.98px){ .foot-grid{ grid-template-columns:1fr 1fr; row-gap:calc(36*var(--su)); } }
+.foot-grid img{ height:calc(54*var(--su)); width:auto; }
+.foot-grid h5{ margin-bottom:calc(14*var(--su)); color:var(--stone); font-weight:400; }
+.foot-grid a{ text-decoration:none; display:block; margin-bottom:.5em; font-size:var(--t-body2); }
+.foot-grid a:hover{ color:var(--sienna); }
+.fine{ margin-top:calc(90*var(--su)); display:flex; justify-content:space-between; gap:var(--gap); opacity:.5; flex-wrap:wrap; }
+
+@media (prefers-reduced-motion: reduce){
+  *, *::before, *::after{ animation:none !important; transition:none !important; }
+  .rv, .ln > span{ opacity:1 !important; transform:none !important; }
+  .wfade .w{ opacity:1 !important }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <a class="logo" href="#top" aria-label="Mox Collective"><img src="assets/Mox_Logo_White.png" alt="MOX"></a>
+  <span class="mono">Proposal — No. 001</span>
+  <nav class="mono">
+    <a href="#intro">Intro</a>
+    <a href="#method">Method</a>
+    <a href="#tiers">Tiers</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="top">
+  <div class="hero-meta mono rv">
+    <div><b>Prepared for</b>Opera Idaho</div>
+    <div><b>Prepared by</b>Mox Collective — Boise, ID</div>
+    <div><b>Engagement</b>6-Month Season</div>
+    <div><b>Issued</b>07 / 2026</div>
+  </div>
+
+  <div class="m3d-wrap" aria-hidden="true">
+    <div class="m3d" id="m3d">
+      <img src="assets/Mox_M_Red.png" alt="">
+      <img src="assets/Mox_M_Red.png" alt="">
+      <img src="assets/Mox_M_Red.png" alt="">
+      <img src="assets/Mox_M_Red.png" alt="">
+      <img src="assets/Mox_M_White.png" alt="">
+    </div>
+  </div>
+
+  <h1 id="heroTitle">
+    <span class="ln"><span>Step Into</span></span>
+    <span class="ln"><span class="indent">Your <em>Next</em></span></span>
+    <span class="ln"><span>Season</span></span>
+  </h1>
+
+  <div class="hero-foot rv">
+    <p>Most marketing agencies love the endless retainer. <span class="serif-it">We don’t.</span> Six months. Predefined KPIs. A marketing machine your team can actually run — and keep.</p>
+    <div class="scroll-cue mono"><i></i><span>Scroll</span></div>
+  </div>
+</section>
+
+<!-- ============ MARQUEE ============ -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>We Make Work <em>that Works</em></span><img src="assets/Mox_M_White.png" alt="">
+    <span>No Half Steps</span><img src="assets/Mox_M_White.png" alt="">
+    <span>No Flat <em>Creative</em></span><img src="assets/Mox_M_White.png" alt="">
+    <span>We Make Work <em>that Works</em></span><img src="assets/Mox_M_White.png" alt="">
+    <span>No Half Steps</span><img src="assets/Mox_M_White.png" alt="">
+    <span>No Flat <em>Creative</em></span><img src="assets/Mox_M_White.png" alt="">
+  </div>
+</div>
+
+<!-- ============ MANIFESTO ============ -->
+<section class="section manifesto" id="intro">
+  <div class="section-head mono">
+    <span>01 / The Premise</span>
+    <span class="kicker">Seasons, not retainers</span>
+  </div>
+  <h2 class="rv">You cannot guess your way to good work. <em>Or pay your way to treading water.</em></h2>
+  <p class="wfade" id="wfade">We built Mox to help brands make major shifts. We believe your marketing should operate in seasons — just like your art. We are not here to lock you into an aimless contract. Over the next six months we partner with your team, hit predefined KPIs, and build a self-sufficient marketing machine that leads to real ticket sales and real donor engagement. Beautiful isn’t enough. We make work that works.</p>
+
+  <div class="manifesto-grid">
+    <div class="stat-block rv">
+      <span class="mono">Duration</span>
+      <span class="num"><span data-count="6">0</span><small> MONTHS</small></span>
+      <p>One defined season. A hard start, a hard finish, and a graduation — not an auto-renewing invoice.</p>
+    </div>
+    <div class="stat-block rv">
+      <span class="mono">Structure</span>
+      <span class="num"><span data-count="3">0</span><small> TIERS</small></span>
+      <p>Same trajectory at every level. What changes is the firepower we bring and how much of the machine we run for you.</p>
+    </div>
+    <div class="stat-block rv">
+      <span class="mono">End state</span>
+      <span class="num">1<small> GOAL</small></span>
+      <p>Self-sufficiency. We define the KPIs together, hit them together, then hand you the keys.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ METHODOLOGY ============ -->
+<div class="method-outer" id="method">
+  <section class="method-sticky">
+    <div class="section-head mono">
+      <span>02 / The Methodology</span>
+      <span>Empower, don’t entrap</span>
+    </div>
+    <h2 class="method-title">We build a plan, <em>not a poster.</em></h2>
+    <div class="phases">
+      <div class="phase" data-phase="0">
+        <span class="mono">Month 01 — Audit &amp; Align</span>
+        <h3>Replace guesswork with data</h3>
+        <p>We replace aesthetic guesswork with measurable data. We define the KPIs, structure the campaigns, and build the playbook your season will run on.</p>
+      </div>
+      <div class="phase" data-phase="1">
+        <span class="mono">Months 02–05 — Execute &amp; Engineer</span>
+        <h3>Run the season</h3>
+        <p>We execute the work. We design the assets, launch the campaigns, and train your internal team on the systems while they’re live.</p>
+      </div>
+      <div class="phase" data-phase="2">
+        <span class="mono">Month 06 — Review &amp; Release</span>
+        <h3>Hand over the keys</h3>
+        <p>We review performance against our KPIs, hand over the finalized systems, and graduate your team. The machine is yours.</p>
+      </div>
+    </div>
+    <div class="rail">
+      <div class="rail-track"><div class="rail-fill" id="railFill"></div></div>
+      <div class="rail-months mono" id="railMonths">
+        <span>M·01</span><span>M·02</span><span>M·03</span><span>M·04</span><span>M·05</span><span>M·06</span>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ============ TIERS ============ -->
+<section class="section tiers-head" id="tiers">
+  <div class="section-head mono">
+    <span>03 / The Partnership</span>
+    <span>Pick your format</span>
+  </div>
+  <h2 class="rv">Three ways <em>in.</em></h2>
+  <p class="rv">Three ways we can partner — based on the level of strategic oversight and dedicated production your team requires right now. Every tier runs the same 6-month trajectory.</p>
+
+  <div class="tier-grid">
+    <!-- TIER 1 -->
+    <article class="tier rv" data-tilt>
+      <div class="tier-top"><span class="mono">Tier 01</span><span class="mono">8.5 hrs / mo</span></div>
+      <h3><em>The</em>Navigator</h3>
+      <div class="price">$1,500<small> / MONTH</small></div>
+      <p class="sub">For organizations with execution bandwidth that need high-level direction, accountability, and occasional design polish.</p>
+      <ul class="feat">
+        <li><b>Client-Facing Coaching <span class="mono">2 hrs/mo</span></b><p>Bi-weekly 60-minute strategy calls to review performance, clear bottlenecks, and map the next two-week sprint.</p></li>
+        <li><b>Strategic Oversight &amp; Prep <span class="mono">4 hrs/mo</span></b><p>Pre-meeting analytics review, campaign roadmap updates, and post-session action plans for your internal team.</p></li>
+        <li><b>Dedicated Production <span class="mono">2.5 hrs/mo</span></b><p>Light, targeted production support — auditing high-stakes assets or setting up reusable templates.</p></li>
+      </ul>
+      <div class="alloc">
+        <div class="bar"><i style="width:23.5%"></i><i style="width:47%"></i><i style="width:29.5%"></i></div>
+        <div class="legend mono"><span>Coach</span><span>Strategy</span><span>Production</span></div>
+      </div>
+      <div class="total"><span class="mono">Monthly hours</span><b data-count="8.5">0</b></div>
+    </article>
+
+    <!-- TIER 2 -->
+    <article class="tier reco rv" data-tilt>
+      <span class="flag mono">Recommended — The Sweet Spot</span>
+      <div class="tier-top"><span class="mono">Tier 02</span><span class="mono">17 hrs / mo</span></div>
+      <h3><em>The</em>Co-Pilot</h3>
+      <div class="price">$3,000<small> / MONTH</small></div>
+      <p class="sub">We serve as the strategic engine driving your seasonal ticket and donor pushes, with your team handling day-to-day execution.</p>
+      <ul class="feat">
+        <li><b>Client-Facing Consulting <span class="mono">4 hrs/mo</span></b><p>Weekly 60-minute syncs for active campaign planning, sprint reviews, and team accountability.</p></li>
+        <li><b>Strategic Oversight &amp; Prep <span class="mono">8 hrs/mo</span></b><p>Campaign playbooks, email automation optimization, donor journey mapping, and pre-meeting prep.</p></li>
+        <li><b>Dedicated Production <span class="mono">5 hrs/mo</span></b><p>Focused creative support for core anchor assets — hero graphics for a launch, key art your staff can adapt.</p></li>
+      </ul>
+      <div class="alloc">
+        <div class="bar"><i style="width:23.5%"></i><i style="width:47%"></i><i style="width:29.5%"></i></div>
+        <div class="legend mono"><span>Consult</span><span>Strategy</span><span>Production</span></div>
+      </div>
+      <div class="total"><span class="mono">Monthly hours</span><b data-count="17">0</b></div>
+    </article>
+
+    <!-- TIER 3 -->
+    <article class="tier rv" data-tilt>
+      <div class="tier-top"><span class="mono">Tier 03</span><span class="mono">28.5 hrs / mo</span></div>
+      <h3><em>The</em>Fractional CMO</h3>
+      <div class="price">$5,000<small> / MONTH</small></div>
+      <p class="sub">A true executive leadership package. We manage your marketing function, direct your internal staff, and report to executive leadership.</p>
+      <ul class="feat">
+        <li><b>CMO Leadership &amp; Syncs <span class="mono">8 hrs/mo</span></b><p>Leading weekly internal marketing meetings, plus direct alignment syncs with the Executive Director and Board.</p></li>
+        <li><b>Strategic Oversight &amp; Prep <span class="mono">13.5 hrs/mo</span></b><p>Rebuilding channels, reporting infrastructure, budget oversight, and campaign performance audits.</p></li>
+        <li><b>Dedicated Production <span class="mono">7 hrs/mo</span></b><p>High-tier execution reserved for complex assets — site redesign components, donor decks, season launch collateral.</p></li>
+      </ul>
+      <div class="alloc">
+        <div class="bar"><i style="width:28%"></i><i style="width:47.4%"></i><i style="width:24.6%"></i></div>
+        <div class="legend mono"><span>Lead</span><span>Strategy</span><span>Production</span></div>
+      </div>
+      <div class="total"><span class="mono">Monthly hours</span><b data-count="28.5">0</b></div>
+    </article>
+  </div>
+
+  <div class="rate-strip rv">
+    <h4>One rate. <em>Three altitudes.</em></h4>
+    <p>Every tier prices out to the same effective rate — about $175/hour. You are not paying a premium for a bigger badge. You are choosing how much of the machine we run.</p>
+    <span class="mono" style="color:var(--sienna)">≈ $175 / HR — ALL TIERS</span>
+  </div>
+
+  <div class="spec rv">
+    <table>
+      <thead>
+        <tr>
+          <th class="mono" style="opacity:.5">Spec</th>
+          <th>The Navigator</th>
+          <th class="hl">The Co-Pilot</th>
+          <th>Fractional CMO</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Investment</td><td>$1,500 / mo</td><td class="hl">$3,000 / mo</td><td>$5,000 / mo</td></tr>
+        <tr><td>Client-facing</td><td>2 hrs — bi-weekly calls</td><td class="hl">4 hrs — weekly syncs</td><td>8 hrs — weekly + exec/board</td></tr>
+        <tr><td>Strategy &amp; prep</td><td>4 hrs</td><td class="hl">8 hrs</td><td>13.5 hrs</td></tr>
+        <tr><td>Production</td><td>2.5 hrs</td><td class="hl">5 hrs</td><td>7 hrs</td></tr>
+        <tr><td>Total hours</td><td>8.5 / mo</td><td class="hl">17 / mo</td><td>28.5 / mo</td></tr>
+        <tr><td>Who executes</td><td>Your team</td><td class="hl">Your team, our engine</td><td>Our direction, your staff</td></tr>
+        <tr><td>Reports to</td><td>Marketing lead</td><td class="hl">Marketing lead</td><td>Executive Director &amp; Board</td></tr>
+        <tr><td>Trajectory</td><td>6-month season</td><td class="hl">6-month season</td><td>6-month season</td></tr>
+        <tr><td>Lock-in</td><td>None</td><td class="hl">None</td><td>None</td></tr>
+        <tr><td>Best for</td><td>Direction &amp; accountability</td><td class="hl">Seasonal ticket &amp; donor pushes</td><td>Full marketing leadership</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ============ CLOSING ============ -->
+<section class="section closing" id="contact">
+  <div class="section-head mono" style="border-top-color:rgba(240,237,230,.25)">
+    <span>04 / The Next Step</span>
+    <span>Let’s build together</span>
+  </div>
+  <h2 class="rv">When it’s time to step into the unknown, <em>step into it boldly.</em></h2>
+  <p class="rv">We are fully confident that what we build together will be profoundly impactful. Wherever you go — go with Mox.</p>
+  <a class="cta rv" href="mailto:jonah@wearemox.com?subject=Opera%20Idaho%20%C3%97%20Mox%20—%20Let%E2%80%99s%20Build%20Our%20Season">
+    Let’s Build Your Season
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+  </a>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="foot-grid">
+    <div><img src="assets/Mox_Logo_Red.png" alt="Mox Collective"></div>
+    <div>
+      <h5 class="mono">Contact</h5>
+      <a href="mailto:jonah@wearemox.com">jonah@wearemox.com</a>
+      <a href="https://www.wearemox.com" target="_blank" rel="noopener">wearemox.com</a>
+    </div>
+    <div>
+      <h5 class="mono">Studio</h5>
+      <a href="https://www.wearemox.com" target="_blank" rel="noopener">Boise, Idaho</a>
+      <span class="mono" style="opacity:.5">Globally trusted,<br>Idaho built</span>
+    </div>
+    <div>
+      <h5 class="mono">Proposal</h5>
+      <a href="#top">No. 001 — Opera Idaho</a>
+      <span class="mono" style="opacity:.5">Issued 07/2026<br>Valid 30 days</span>
+    </div>
+  </div>
+  <div class="fine mono">
+    <span>© 2026 Mox Collective. Prepared exclusively for Opera Idaho.</span>
+    <span>We train like athletes. Think like creatives. Work like engineers.</span>
+  </div>
+</footer>
+
+<!-- ============ TICKER ============ -->
+<div class="ticker mono" aria-hidden="true">
+  <div class="ticker-track" id="tickerTrack">
+    <span>Prepared for Opera Idaho</span><span>✦</span>
+    <span>6-Month Season</span><span>✦</span>
+    <span>Empower, Don’t Entrap</span><span>✦</span>
+    <span>≈ $175/hr — All Tiers</span><span>✦</span>
+    <span>Prepared for Opera Idaho</span><span>✦</span>
+    <span>6-Month Season</span><span>✦</span>
+    <span>Empower, Don’t Entrap</span><span>✦</span>
+    <span>≈ $175/hr — All Tiers</span><span>✦</span>
+  </div>
+</div>
+
+<script>
+(() => {
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- reveal on scroll ---------- */
+  const io = new IntersectionObserver(entries => {
+    for (const e of entries) if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); }
+  }, { threshold: 0.18 });
+  document.querySelectorAll('.rv, #heroTitle, .alloc').forEach(el => io.observe(el));
+
+  /* hero title plays immediately */
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    document.getElementById('heroTitle').classList.add('on');
+    document.querySelectorAll('.hero .rv').forEach(el => el.classList.add('on'));
+  }));
+
+  /* ---------- count-up numbers ---------- */
+  const cio = new IntersectionObserver(entries => {
+    for (const e of entries) {
+      if (!e.isIntersecting) continue;
+      cio.unobserve(e.target);
+      const el = e.target, end = parseFloat(el.dataset.count), dec = end % 1 ? 1 : 0, t0 = performance.now();
+      const tick = now => {
+        const p = Math.min((now - t0) / 1200, 1), ease = 1 - Math.pow(1 - p, 4);
+        el.textContent = (end * ease).toFixed(dec);
+        if (p < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    }
+  }, { threshold: 0.6 });
+  document.querySelectorAll('[data-count]').forEach(el => cio.observe(el));
+
+  /* ---------- manifesto word fade ---------- */
+  const wf = document.getElementById('wfade');
+  wf.innerHTML = wf.textContent.trim().split(/\s+/).map(w => `<span class="w">${w}</span>`).join(' ');
+  const words = [...wf.querySelectorAll('.w')];
+  const onScrollWords = () => {
+    const r = wf.getBoundingClientRect(), vh = innerHeight;
+    const p = Math.min(Math.max((vh * 0.82 - r.top) / (r.height + vh * 0.25), 0), 1);
+    const lit = Math.floor(p * words.length);
+    words.forEach((w, i) => w.classList.toggle('lit', i <= lit));
+  };
+
+  /* ---------- methodology scrub ---------- */
+  const outer = document.querySelector('.method-outer');
+  const phases = [...document.querySelectorAll('.phase')];
+  const railFill = document.getElementById('railFill');
+  const months = [...document.querySelectorAll('#railMonths span')];
+  const onScrollMethod = () => {
+    const r = outer.getBoundingClientRect();
+    const total = r.height - innerHeight;
+    const p = Math.min(Math.max(-r.top / total, 0), 1);
+    railFill.style.width = (p * 100) + '%';
+    const month = Math.min(Math.floor(p * 6), 5);
+    months.forEach((m, i) => m.classList.toggle('past', i <= month));
+    const active = p < 1/6 ? 0 : p < 5/6 ? 1 : 2;
+    phases.forEach((ph, i) => ph.classList.toggle('active', i === active));
+  };
+
+  let ticking = false;
+  addEventListener('scroll', () => {
+    if (ticking) return; ticking = true;
+    requestAnimationFrame(() => { onScrollWords(); onScrollMethod(); ticking = false; });
+  }, { passive: true });
+  onScrollWords(); onScrollMethod();
+
+  /* ---------- 3D logomark: layered depth + pointer tilt ---------- */
+  const m3d = document.getElementById('m3d');
+  const layers = [...m3d.querySelectorAll('img')];
+  layers.forEach((img, i) => { img.style.transform = `translateZ(${i * 14}px)`; });
+  if (!reduced) {
+    let rx = 0, ry = 0, tx = 0, ty = 0;
+    addEventListener('pointermove', e => {
+      tx = (e.clientX / innerWidth - 0.5) * 34;
+      ty = (e.clientY / innerHeight - 0.5) * -26;
+    }, { passive: true });
+    const loop = () => {
+      rx += (ty - rx) * 0.06; ry += (tx - ry) * 0.06;
+      m3d.style.transform = `rotateX(${rx + 8}deg) rotateY(${ry - 10}deg)`;
+      requestAnimationFrame(loop);
+    };
+    loop();
+    /* gentle float on scroll */
+    addEventListener('scroll', () => {
+      m3d.parentElement.style.translate = `0 calc(-50% + ${scrollY * -0.08}px)`;
+    }, { passive: true });
+  }
+
+  /* ---------- card tilt ---------- */
+  if (!reduced && matchMedia('(hover:hover)').matches) {
+    document.querySelectorAll('[data-tilt]').forEach(card => {
+      card.addEventListener('pointermove', e => {
+        const r = card.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+        card.style.transform = `rotateX(${y * -5}deg) rotateY(${x * 5}deg) translateZ(6px)`;
+      });
+      card.addEventListener('pointerleave', () => { card.style.transform = ''; });
+    });
+  }
+})();
+</script>
+</body>
+</html>
